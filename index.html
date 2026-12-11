@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découvrez BUCK-TICK, groupe japonais qui a marqué le rock avec son univers singulier et son audace musicale.">
+  <title>BUCK-TICK — L’élégance dans l’ombre</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f0ed;
+      --muted: #aaa1a4;
+      --night: #100e12;
+      --panel: #19161c;
+      --line: rgba(244, 240, 237, .14);
+      --accent: #c7405c;
+      --accent-soft: #e58b98;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--night);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .24em;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent-soft); }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+      color: var(--muted);
+      font-size: .76rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .nav a { text-decoration: none; }
+    .nav a:hover, .nav a:focus-visible { color: var(--ink); }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 640px;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: -2;
+      top: 50%;
+      right: -7%;
+      width: min(58vw, 700px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(229, 139, 152, .18);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, transparent 0 25%, rgba(199, 64, 92, .09) 25.2% 25.5%, transparent 25.7% 42%, rgba(229, 139, 152, .12) 42.2% 42.5%, transparent 42.7% 58%, rgba(229, 139, 152, .08) 58.2% 58.5%, transparent 58.7%),
+        repeating-radial-gradient(circle at center, transparent 0 32px, rgba(244, 240, 237, .035) 33px, transparent 34px);
+      box-shadow: 0 0 120px rgba(199, 64, 92, .12), inset 0 0 100px rgba(199, 64, 92, .08);
+      content: "";
+      transform: translateY(-50%);
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      right: calc(min(58vw, 700px) * .43);
+      width: 7px;
+      aspect-ratio: 1;
+      border: 8px solid #211b22;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 1px rgba(229, 139, 152, .35);
+      content: "";
+      transform: translate(50%, -50%);
+    }
+
+    .hero-copy { max-width: 650px; padding-block: 96px; }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: var(--accent-soft);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-size: clamp(4rem, 11vw, 8.7rem);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: .88;
+    }
+
+    h1 span {
+      display: block;
+      padding-left: .1em;
+      color: var(--accent-soft);
+      font-size: .26em;
+      font-family: var(--sans);
+      font-weight: 500;
+      letter-spacing: .55em;
+      line-height: 1.7;
+    }
+
+    .hero-intro {
+      max-width: 440px;
+      margin-bottom: 30px;
+      color: #c6bec1;
+      font-size: 1.05rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      border: 1px solid rgba(229, 139, 152, .55);
+      color: var(--ink);
+      font-size: .74rem;
+      letter-spacing: .16em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .button:hover, .button:focus-visible {
+      border-color: var(--accent-soft);
+      background: rgba(199, 64, 92, .16);
+    }
+
+    .button span { color: var(--accent-soft); font-size: 1rem; }
+
+    .section {
+      padding-block: 96px;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4.5rem);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      line-height: 1;
+    }
+
+    .section-heading > p {
+      max-width: 510px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .story-card {
+      min-height: 270px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255,255,255,.025), transparent 65%), var(--panel);
+    }
+
+    .story-card .number {
+      display: block;
+      margin-bottom: 32px;
+      color: var(--accent-soft);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+    }
+
+    h3 {
+      margin-bottom: 12px;
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+    }
+
+    .story-card p, .member p, .album p { margin-bottom: 0; color: var(--muted); }
+
+    .members {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--line);
+    }
+
+    .member {
+      min-height: 195px;
+      padding: 23px 18px;
+      border-right: 1px solid var(--line);
+    }
+
+    .member:last-child { border-right: 0; }
+    .member h3 { font-size: 1.2rem; }
+    .member p { font-size: .85rem; }
+    .member .role { color: var(--accent-soft); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; }
+
+    .albums {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .album {
+      padding: 0 0 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .album-art {
+      display: grid;
+      min-height: 230px;
+      margin-bottom: 18px;
+      place-items: center;
+      overflow: hidden;
+      background: var(--panel);
+      color: rgba(244, 240, 237, .82);
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      letter-spacing: .22em;
+      text-align: center;
+    }
+
+    .album:nth-child(1) .album-art {
+      background: radial-gradient(circle, #c8a9a0 0 2%, #382a2d 2.4% 18%, #171419 18.5% 48%, #241b21 48.5% 49%, #121014 49.5%);
+    }
+
+    .album:nth-child(2) .album-art {
+      background: linear-gradient(145deg, transparent 40%, rgba(199,64,92,.4)), radial-gradient(ellipse at 70% 20%, #7a343d, #21181d 56%, #121014 75%);
+    }
+
+    .album:nth-child(3) .album-art {
+      background: linear-gradient(35deg, transparent 46%, rgba(229,139,152,.24) 46.5% 47%, transparent 47.5%), radial-gradient(ellipse at 35% 65%, #50323d, #1d171d 55%, #100e12);
+    }
+
+    .album .year { color: var(--accent-soft); font-size: .72rem; letter-spacing: .16em; }
+    .album h3 { margin: 3px 0 8px; }
+    .album p { font-size: .9rem; }
+
+    .closing {
+      padding: 78px 30px;
+      border: 1px solid var(--line);
+      background: radial-gradient(ellipse at 50% 140%, rgba(199,64,92,.2), transparent 65%), var(--panel);
+      text-align: center;
+    }
+
+    .closing h2 { margin-bottom: 18px; }
+    .closing p { max-width: 570px; margin: 0 auto; color: var(--muted); }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 25px;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    @media (max-width: 760px) {
+      .nav { gap: 14px; font-size: .65rem; }
+      .hero { min-height: 560px; }
+      .hero::before { top: 60%; right: -35%; width: 90vw; }
+      .hero::after { top: 60%; right: 3%; }
+      .section { padding-block: 70px; }
+      .section-heading { grid-template-columns: 1fr; gap: 18px; }
+      .members { grid-template-columns: repeat(2, 1fr); }
+      .member { border-bottom: 1px solid var(--line); }
+      .member:nth-child(2n) { border-right: 0; }
+      .member:last-child { border-bottom: 0; }
+      .member:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+      .albums { grid-template-columns: 1fr; }
+      .album { display: grid; grid-template-columns: 120px 1fr; column-gap: 18px; }
+      .album-art { grid-row: span 3; min-height: 120px; margin: 0; font-size: .8rem; }
+      .album h3 { align-self: start; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .topbar { min-height: 66px; }
+      .brand { letter-spacing: .14em; }
+      .nav { gap: 10px; font-size: .58rem; letter-spacing: .06em; }
+      .hero { min-height: 500px; }
+      .hero-copy { padding-block: 72px; }
+      .hero-intro { max-width: 330px; font-size: .95rem; }
+      .story-grid { grid-template-columns: 1fr; }
+      .story-card { min-height: auto; }
+      .story-card .number { margin-bottom: 20px; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#accueil" aria-label="BUCK-TICK, accueil">BUCK<span>·</span>TICK</a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="#histoire">Histoire</a>
+      <a href="#membres">Membres</a>
+      <a href="#albums">Albums</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="accueil">
+      <div class="hero-copy">
+        <p class="eyebrow">Rock japonais · Depuis 1983</p>
+        <h1>BUCK<span>TICK</span></h1>
+        <p class="hero-intro">Une musique qui traverse les frontières entre le rock, la new wave et l’ombre — portée par une identité artistique sans compromis.</p>
+        <a class="button" href="#histoire">Entrer dans leur univers <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="histoire">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Au fil du temps</p>
+            <h2>Une trajectoire<br>à part.</h2>
+          </div>
+          <p>Formé à Fujioka, BUCK-TICK s’est imposé comme l’un des groupes les plus singuliers du rock japonais. Sa force : évoluer sans jamais perdre son goût du risque.</p>
+        </div>
+        <div class="story-grid">
+          <article class="story-card">
+            <span class="number">01 — Les débuts</span>
+            <h3>De Fujioka à Tokyo</h3>
+            <p>Le groupe prend forme au début des années 1980 autour d’amis d’école. En 1987, son premier album studio, <em>HURRY UP MODE</em>, ouvre la voie à une carrière durable et indépendante.</p>
+          </article>
+          <article class="story-card">
+            <span class="number">02 — L’évolution</span>
+            <h3>Changer de peau</h3>
+            <p>Des guitares incisives de <em>SEVENTH HEAVEN</em> aux textures plus sombres de <em>TABOO</em> et <em>惡の華</em>, le groupe transforme constamment son langage sonore et visuel.</p>
+          </article>
+          <article class="story-card">
+            <span class="number">03 — La singularité</span>
+            <h3>Un univers sans frontières</h3>
+            <p>Rock, électronique, gothique et mélodies pop se croisent dans une discographie qui refuse les étiquettes. Chaque période dessine un nouvel équilibre entre élégance et intensité.</p>
+          </article>
+          <article class="story-card">
+            <span class="number">04 — L’héritage</span>
+            <h3>Une empreinte durable</h3>
+            <p>Plusieurs générations d’artistes japonais ont été influencées par leur audace. BUCK-TICK reste une référence pour sa longévité, son indépendance et sa cohésion artistique.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="membres">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Les cinq voix du groupe</p>
+            <h2>Un son, cinq<br>personnalités.</h2>
+          </div>
+          <p>Depuis ses débuts, BUCK-TICK s’est construit autour d’une formation remarquablement stable, où chaque musicien contribue à une signature reconnaissable.</p>
+        </div>
+        <div class="members">
+          <article class="member">
+            <p class="role">Chant</p>
+            <h3>Atsushi Sakurai</h3>
+            <p>Une présence scénique magnétique et une voix profonde.</p>
+          </article>
+          <article class="member">
+            <p class="role">Guitare</p>
+            <h3>Hisashi Imai</h3>
+            <p>Des textures audacieuses et des riffs imprévisibles.</p>
+          </article>
+          <article class="member">
+            <p class="role">Guitare</p>
+            <h3>Hidehiko Hoshino</h3>
+            <p>Des mélodies qui donnent leur relief aux morceaux.</p>
+          </article>
+          <article class="member">
+            <p class="role">Basse</p>
+            <h3>Yutaka Higuchi</h3>
+            <p>Une ligne de basse souple au cœur du son du groupe.</p>
+          </article>
+          <article class="member">
+            <p class="role">Batterie</p>
+            <h3>Toll Yagami</h3>
+            <p>Une énergie précise et puissante derrière les fûts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="albums">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Pour commencer l’écoute</p>
+            <h2>Trois albums,<br>trois portes.</h2>
+          </div>
+          <p>Une sélection pour découvrir les métamorphoses du groupe, de ses premières années à son virage vers des sonorités plus obscures.</p>
+        </div>
+        <div class="albums">
+          <article class="album">
+            <div class="album-art" aria-label="Illustration abstraite inspirée d’un disque vinyle">SEVENTH<br>HEAVEN</div>
+            <p class="year">1988</p>
+            <h3>SEVENTH HEAVEN</h3>
+            <p>Un disque charnière qui affirme l’ambition et la personnalité du groupe.</p>
+          </article>
+          <article class="album">
+            <div class="album-art" aria-label="Illustration abstraite rouge et noire">TABOO</div>
+            <p class="year">1989</p>
+            <h3>TABOO</h3>
+            <p>Une atmosphère plus sombre et une étape majeure dans leur évolution sonore.</p>
+          </article>
+          <article class="album">
+            <div class="album-art" aria-label="Illustration abstraite aux tons prune">惡の華</div>
+            <p class="year">1990</p>
+            <h3>惡の華 (Aku no Hana)</h3>
+            <p>Le groupe pousse encore plus loin son esthétique gothique et ses contrastes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap closing">
+      <p class="eyebrow">À écouter sans précipitation</p>
+      <h2>L’obscurité a<br>son propre éclat.</h2>
+      <p>BUCK-TICK, c’est un univers à explorer album après album : ample, changeant et toujours habité.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>Page hommage à BUCK-TICK</span>
+    <span>Un groupe, une histoire, une empreinte.</span>
+  </footer>
+</body>
+</html>
